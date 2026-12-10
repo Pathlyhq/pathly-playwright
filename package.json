@@ -1,0 +1,75 @@
+{
+  "name": "@pathlyhq/playwright",
+  "version": "0.1.0",
+  "description": "Playwright reporter for checkout tests: local summary, and one call to turn a passing checkout test into a Pathly monitored journey (cart, payment, forms).",
+  "license": "MIT",
+  "author": "Pathly <devs@pathlyhq.com> (https://pathlyhq.com)",
+  "homepage": "https://pathlyhq.com/en?utm_source=npm&utm_medium=playwright",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pathlyhq/pathly-playwright.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pathlyhq/pathly-playwright/issues"
+  },
+  "keywords": [
+    "playwright",
+    "playwright-reporter",
+    "checkout",
+    "e-commerce",
+    "monitoring",
+    "synthetic-monitoring",
+    "shopify",
+    "woocommerce",
+    "prestashop",
+    "pathly"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/reporter.d.ts",
+      "default": "./dist/reporter.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "test:e2e": "npm run build && playwright test -c e2e"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

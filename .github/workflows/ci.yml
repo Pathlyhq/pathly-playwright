@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  reporter-in-playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - name: Real Playwright run with the reporter
+        run: npm run test:e2e | tee e2e.log
+      - name: The summary and the audit link are printed
+        run: grep -q "utm_medium=playwright" e2e.log
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: false
+          load: true
+          tags: pathly-playwright:ci
+      - name: Run a project through the image
+        run: |
+          mkdir -p /tmp/demo && cp e2e/reporter.spec.ts /tmp/demo/
+          sed -i 's#"../dist/index.js"#"/opt/pathly/dist/index.js"#' /tmp/demo/reporter.spec.ts
+          cd /tmp/demo
+          PW=$(node -p "require('$GITHUB_WORKSPACE/package.json').devDependencies['@playwright/test']")
+          printf '{"name":"demo","private":true,"devDependencies":{"@playwright/test":"%s"}}\n' "$PW" > package.json
+          docker run --rm -v /tmp/demo:/work pathly-playwright:ci | tee run.log
+          grep -q "Demo checkout" run.log

@@ -1,0 +1,44 @@
+# Publishes to npm when a vX.Y.Z tag is pushed. Skipped when the NPM_TOKEN
+# secret is missing. The tag must match package.json and CHANGELOG.md.
+name: Release npm
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Skip when NPM_TOKEN is missing
+        if: env.NPM_TOKEN == ''
+        run: echo "::notice::NPM_TOKEN secret is missing, npm publication skipped."
+      - uses: actions/checkout@v4
+        if: env.NPM_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.NPM_TOKEN != ''
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Tag, package.json and CHANGELOG agree
+        if: env.NPM_TOKEN != ''
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          test "$(node -p "require('./package.json').version")" = "$VERSION" || { echo "::error::package.json is not $VERSION"; exit 1; }
+          grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+      - if: env.NPM_TOKEN != ''
+        run: npm ci --no-audit --fund=false
+      - if: env.NPM_TOKEN != ''
+        run: npm run typecheck && npm test && npm run build
+      - name: Publish with provenance
+        if: env.NPM_TOKEN != ''
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
