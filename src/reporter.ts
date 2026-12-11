@@ -6,7 +6,7 @@
  *   the public POST /v1/scenarios endpoint.
  *
  *   // playwright.config.ts
- *   reporter: [["list"], ["@pathlyhq/playwright/reporter"]]
+ *   reporter: [["list"], ["@pathly/playwright/reporter"]]
  */
 
 import { PathlyApi, createMissingJourneys, resolveApiKey, resolveBaseUrl } from "./api.js";

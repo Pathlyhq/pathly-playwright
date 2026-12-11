@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { journey, monitorJourney, runJourney } from "@pathlyhq/playwright";
+import { journey, monitorJourney, runJourney } from "@pathly/playwright";
 
 // Stops on the checkout page: no order is placed.
 const shopifyCheckout = journey("Shopify - add to cart and reach checkout", { severity: "critical" })

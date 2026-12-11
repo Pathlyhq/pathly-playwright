@@ -1,6 +1,6 @@
-# @pathlyhq/playwright
+# @pathly/playwright
 
-[![npm](https://img.shields.io/npm/v/@pathlyhq/playwright.svg)](https://www.npmjs.com/package/@pathlyhq/playwright)
+[![npm](https://img.shields.io/npm/v/@pathly/playwright.svg)](https://www.npmjs.com/package/@pathly/playwright)
 [![CI](https://github.com/Pathlyhq/pathly-playwright/actions/workflows/ci.yml/badge.svg)](https://github.com/Pathlyhq/pathly-playwright/actions/workflows/ci.yml)
 [![Checkout monitoring by Pathly](https://img.shields.io/badge/checkout%20monitoring-Pathly-0b7285)](https://pathlyhq.com/en?utm_source=npm&utm_medium=playwright)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -15,7 +15,7 @@ It is a thin client: it reads the results of your own tests and calls the public
 ## Install
 
 ```bash
-npm install --save-dev @pathlyhq/playwright
+npm install --save-dev @pathly/playwright
 ```
 
 ## Reporter
@@ -25,7 +25,7 @@ npm install --save-dev @pathlyhq/playwright
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  reporter: [["list"], ["@pathlyhq/playwright/reporter"]],
+  reporter: [["list"], ["@pathly/playwright/reporter"]],
 });
 ```
 
@@ -45,7 +45,7 @@ Describe the journey once, play it in your test with `runJourney`, and mark the 
 
 ```ts
 import { test } from "@playwright/test";
-import { journey, monitorJourney, runJourney } from "@pathlyhq/playwright";
+import { journey, monitorJourney, runJourney } from "@pathly/playwright";
 
 const checkout = journey("Shop - reach checkout", { severity: "critical", intervalSec: 600 })
   .goto("https://shop.example.com/products/mug")
@@ -74,7 +74,7 @@ Only the journeys whose test **passed** are sent, and only if no scenario with t
 | `PATHLY_CREATE_SCENARIOS` | `1` to create the passing journeys. Off by default. |
 | `PATHLY_API_URL` | API base URL, default `https://api.pathlyhq.com`. |
 
-Reporter options: `["@pathlyhq/playwright/reporter", { createScenarios: true, silent: false }]`.
+Reporter options: `["@pathly/playwright/reporter", { createScenarios: true, silent: false }]`.
 
 Available steps: `goto`, `click`, `fill` (`{ secret: true }` keeps the value encrypted at rest on Pathly), `select`, `press`, `wait`, `waitFor`, `assertText`, `assertVisible`, `assertUrl`. A journey starts with `goto` and has at most 50 steps.
 
@@ -140,7 +140,7 @@ Use the same `@playwright/test` version as the image tag (`1.65.2` for `0.1.0`) 
 
 ## Related
 
-- [@pathlyhq/cypress](https://github.com/Pathlyhq/pathly-cypress), the same for Cypress.
+- [@pathly/cypress](https://github.com/Pathlyhq/pathly-cypress), the same for Cypress.
 - [Pathly TypeScript SDK](https://github.com/Pathlyhq/pathly-sdk-typescript) for the full API.
 - [pathlyhq.com](https://pathlyhq.com/en?utm_source=npm&utm_medium=playwright): monitoring of carts, payments and forms.
 

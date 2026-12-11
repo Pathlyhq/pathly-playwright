@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { journey, monitorJourney, runJourney } from "@pathlyhq/playwright";
+import { journey, monitorJourney, runJourney } from "@pathly/playwright";
 
 // Stops on the checkout form: no order is placed.
 const wooCheckout = journey("WooCommerce - add to cart and reach checkout", { severity: "critical" })
