@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Playwright reporter `@pathlyhq/playwright/reporter`: local summary of the run and of the declared checkout journeys, with a link to the free Pathly audit.
+- Playwright reporter `@pathly/playwright/reporter`: local summary of the run and of the declared checkout journeys, with a link to the free Pathly audit.
 - `journey()` builder, `runJourney(page, journey)` and `monitorJourney(test.info(), journey)`.
 - With `PATHLY_API_KEY` and `PATHLY_CREATE_SCENARIOS=1`, passing journeys that do not exist yet are created as browser scenarios through the public `POST /v1/scenarios` endpoint.
 - Docker image `ghcr.io/pathlyhq/pathly-playwright` based on the official Playwright image.

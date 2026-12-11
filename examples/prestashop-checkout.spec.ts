@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { journey, monitorJourney, runJourney } from "@pathlyhq/playwright";
+import { journey, monitorJourney, runJourney } from "@pathly/playwright";
 
 // PrestaShop 1.7 / 8 classic theme. Stops on the order page: no order is placed.
 const prestaCheckout = journey("PrestaShop - add to cart and reach order", { severity: "critical" })

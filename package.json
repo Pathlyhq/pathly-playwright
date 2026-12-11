@@ -1,5 +1,5 @@
 {
-  "name": "@pathlyhq/playwright",
+  "name": "@pathly/playwright",
   "version": "0.1.0",
   "description": "Playwright reporter for checkout tests: local summary, and one call to turn a passing checkout test into a Pathly monitored journey (cart, payment, forms).",
   "license": "MIT",
